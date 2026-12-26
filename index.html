@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16090e">
+  <meta name="description" content="Маленькая вселенная, созданная для Маши.">
+  <title>Для Маши ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="На главную">♡</a>
+    <nav>
+      <a href="#home" class="active">Главная</a>
+      <a href="#story">Наша история</a>
+      <a href="#moments">Моменты</a>
+      <a href="#letter">Для тебя</a>
+    </nav>
+    <button class="music-toggle" id="musicToggle" aria-label="Включить музыку" title="Включить музыку">
+      <span class="music-icon">♫</span><span class="music-label">Музыка</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero scene" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> маленькая история о большой любви <span></span></p>
+        <h1>Маша<span class="pink">♡</span></h1>
+        <p class="hero-lead">Ты — моё самое большое счастье.<br>Я очень тебя люблю.</p>
+        <a class="outline-button" href="#story">Открыть нашу историю <span>↓</span></a>
+        <div class="hero-counter">
+          <span class="counter-number" id="heroDays">—</span>
+          <span class="counter-caption">дней вместе</span>
+        </div>
+      </div>
+      <div class="hero-art reveal delay-2">
+        <div class="halo-heart" aria-hidden="true">♡</div>
+        <div class="rose-frame">
+          <img src="photos/photo-2026-09-04-1.jpg" alt="Наш особенный момент" onerror="this.style.display='none'">
+          <div class="rose-caption">ты — моё любимое место</div>
+        </div>
+        <span class="floating-petal p1"></span><span class="floating-petal p2"></span>
+        <span class="floating-petal p3"></span>
+      </div>
+      <a class="scroll-cue" href="#story"><span></span> листай дальше</a>
+    </section>
+
+    <section class="intro section-wrap reveal" id="story">
+      <div class="section-kicker"><span></span> НАША ИСТОРИЯ <span></span></div>
+      <div class="story-layout">
+        <div>
+          <h2>С того самого дня,<br>когда ты появилась<br>в моей жизни<span class="pink">…</span></h2>
+          <p class="body-copy">Всё стало ярче, теплее и лучше. Спасибо тебе за каждую улыбку, за поддержку и за то, что ты рядом.</p>
+          <a class="text-link" href="#timeline">Продолжить историю <span>↗</span></a>
+        </div>
+        <div class="polaroid-stack">
+          <figure class="polaroid polaroid-back"><img src="photos/photo-2026-09-04-2.jpg" alt="Наш вечер" onerror="this.style.display='none'"></figure>
+          <figure class="polaroid polaroid-front"><img src="photos/photo-2026-09-20.jpg" alt="Ещё одно воспоминание" onerror="this.style.display='none'"><figcaption>один из тех дней ♡</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="reasons section-wrap reveal" id="reasons">
+      <div class="section-kicker"><span></span> ПРИЧИНЫ, ПОЧЕМУ Я ТЕБЯ ЛЮБЛЮ <span></span></div>
+      <div class="reasons-layout">
+        <div class="reason-grid">
+          <article class="reason-card"><b>♡</b><p>Ты умеешь делать самый обычный день особенным.</p></article>
+          <article class="reason-card"><b>☺</b><p>Когда ты смеёшься, у меня тоже меняется настроение.</p></article>
+          <article class="reason-card"><b>✧</b><p>Ты веришь в меня и поддерживаешь.</p></article>
+          <article class="reason-card"><b>∞</b><p>С тобой хочется делить каждый момент.</p></article>
+          <article class="reason-card"><b>♕</b><p>Ты — моё любимое чудо.</p></article>
+          <article class="reason-card"><b>♡</b><p>Просто ты. И этого уже достаточно.</p></article>
+        </div>
+        <div class="heart-art" aria-hidden="true"><div class="heart-glow">♡</div><span>для тебя</span></div>
+      </div>
+    </section>
+
+    <section class="moments section-wrap reveal" id="moments">
+      <div class="section-kicker"><span></span> НАШИ МОМЕНТЫ <span></span></div>
+      <p class="section-subtitle">Маленькие мгновения, которые хочется хранить.</p>
+      <div class="gallery">
+        <button class="gallery-photo tilt-left" data-photo="photos/photo-2026-09-04-1.jpg" data-caption="04 сентября — один из наших вечеров">
+          <img src="photos/photo-2026-09-04-1.jpg" alt="Наше фото от 4 сентября"><span>04.09 · один из наших вечеров</span>
+        </button>
+        <button class="gallery-photo tilt-right" data-photo="photos/photo-2026-09-04-2.jpg" data-caption="04 сентября — и снова ты рядом">
+          <img src="photos/photo-2026-09-04-2.jpg" alt="Наше второе фото от 4 сентября"><span>04.09 · и снова ты рядом</span>
+        </button>
+        <button class="gallery-photo tilt-left-small" data-photo="photos/photo-2026-09-20.jpg" data-caption="20 сентября — хочу запомнить навсегда">
+          <img src="photos/photo-2026-09-20.jpg" alt="Наше фото от 20 сентября"><span>20.09 · хочу запомнить навсегда</span>
+        </button>
+      </div>
+      <p class="gallery-note">Нажми на фотографию, чтобы рассмотреть её поближе ♡</p>
+    </section>
+
+
+    <section class="places-section section-wrap reveal" id="places">
+      <div class="section-kicker"><span></span> ГДЕ ВСЁ НАЧАЛОСЬ <span></span></div>
+      <p class="section-subtitle">Две точки, между которыми началась наша история.</p>
+      <div class="map-card">
+        <svg viewBox="0 0 760 330" role="img" aria-label="Схематичная карта двух важных для нас мест">
+          <defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#d88aa5" stroke-opacity=".13"/></pattern></defs>
+          <rect width="760" height="330" rx="18" fill="url(#grid)"/>
+          <path d="M0 235 C130 170 210 280 350 190 S590 90 760 155" fill="none" stroke="#6e344b" stroke-width="24" opacity=".45"/>
+          <path d="M0 235 C130 170 210 280 350 190 S590 90 760 155" fill="none" stroke="#e6a0b8" stroke-width="1.5" opacity=".65"/>
+          <path d="M105 0 C145 100 80 190 150 330 M520 0 C470 105 570 200 530 330" fill="none" stroke="#8e5368" stroke-width="13" opacity=".28"/>
+          <path class="map-route" d="M145 82 Q380 20 615 240" fill="none" stroke="#ff9fbd" stroke-width="3" stroke-dasharray="7 10" stroke-linecap="round"/>
+          <g class="map-point" transform="translate(145 82)"><circle r="19" fill="#ed91ae" opacity=".18"/><circle r="8" fill="#f7b3c9"/><text x="28" y="-10">29.07 · первая встреча</text><text x="28" y="10" class="map-coord">52.585694, 39.542544</text></g>
+          <g class="map-point" transform="translate(615 240)"><circle r="19" fill="#ed91ae" opacity=".18"/><circle r="8" fill="#f7b3c9"/><text x="-28" y="-18" text-anchor="end">04.09 · первые фотографии</text><text x="-28" y="2" text-anchor="end" class="map-coord">52.581844, 39.551893</text></g>
+        </svg>
+      </div>
+      <p class="map-caption">Координаты твои — я только нарисовал дорогу между ними ♡</p>
+    </section>
+
+    <section class="timeline-section section-wrap reveal" id="timeline">
+      <div class="section-kicker"><span></span> ГЛАВЫ НАШЕЙ ИСТОРИИ <span></span></div>
+      <div class="timeline">
+        <article class="timeline-item"><time>29.07.2026</time><div><h3>Всё началось</h3><p>Первый день, с которого в моей жизни стало на одного человека больше.</p></div></article>
+        <article class="timeline-item"><time>АВГУСТ</time><div><h3>Первое свидание</h3><p>Кажется, именно тогда я понял: хочу продолжать.</p></div></article>
+        <article class="timeline-item"><time>СЕНТЯБРЬ</time><div><h3>Новые воспоминания</h3><p>Обычные дни стали особенными, потому что мы проводили их вместе.</p></div></article>
+        <article class="timeline-item"><time>29.10.2026</time><div><h3>Три месяца вместе</h3><p>Маленькая веха. До большой — ещё целая жизнь вместе.</p></div></article>
+      </div>
+    </section>
+
+    <section class="letter-section section-wrap reveal" id="letter">
+      <div class="section-kicker"><span></span> ПИСЬМО ДЛЯ ТЕБЯ <span></span></div>
+      <div class="letter-layout">
+        <button class="envelope" id="openLetter" aria-label="Открыть письмо">
+          <span class="envelope-flap"></span><span class="wax-seal">♡</span><span class="envelope-hint">нажми, чтобы открыть</span>
+        </button>
+        <div class="letter-copy">
+          <h2>Маша, это всё —<br>для тебя<span class="pink">.</span></h2>
+          <p>Спасибо тебе за всё. Я безумно тебя люблю и хочу создавать с тобой ещё тысячи счастливых воспоминаний.</p>
+          <button class="outline-button" id="readLetter">Открыть письмо <span>♡</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="together section-wrap reveal">
+      <div class="section-kicker"><span></span> МЫ ВМЕСТЕ УЖЕ <span></span></div>
+      <div class="stats-row">
+        <div class="glass-stat"><strong id="daysTogether">—</strong><span>дней</span></div>
+        <div class="glass-stat"><strong id="monthsTogether">—</strong><span>месяцев</span></div>
+        <div class="glass-stat"><strong>∞</strong><span>планов</span></div>
+      </div>
+      <div class="milestone"><span>СЛЕДУЮЩАЯ ВЕХА</span><strong id="milestoneDays">—</strong><small>дней до полугодия вместе · 29 января 2027</small></div>
+      <div class="hug-widget">
+        <span class="hug-label">виртуальные обнимашки</span>
+        <strong id="hugCount">0</strong>
+        <button id="hugButton" class="hug-button">Обнять Машу ещё раз ♡</button>
+      </div>
+    </section>
+
+    <section class="terminal-section section-wrap reveal">
+      <div class="terminal-window">
+        <div class="terminal-top"><span></span><span></span><span></span><b>маша@сердце:~</b></div>
+        <div class="terminal-output" id="terminalOutput">Система запущена. Введи <b>help</b>, чтобы увидеть секретные команды.</div>
+        <form id="terminalForm"><label for="terminalInput">♡ $</label><input id="terminalInput" autocomplete="off" placeholder="введи команду…"><button>↵</button></form>
+        <div class="terminal-shortcuts"><button data-command="help">help</button><button data-command="cat why.txt">cat why.txt</button><button data-command="./hug.sh">./hug.sh</button><button data-command="git log">git log</button><button data-command="surprise">surprise</button></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-roses">✿</div>
+      <p class="eyebrow">И ЭТО ТОЛЬКО НАЧАЛО</p>
+      <h2>Я тебя очень люблю,<br><em>Маша</em> <span class="pink">♡</span></h2>
+      <p>И всегда буду рядом.</p>
+      <div class="footer-heart">♡</div>
+      <a href="#home" class="back-top">Наверх ↑</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+    <button class="lightbox-arrow prev" id="photoPrev" aria-label="Предыдущее фото">‹</button>
+    <figure><img id="lightboxImage" src="" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+    <button class="lightbox-arrow next" id="photoNext" aria-label="Следующее фото">›</button>
+  </div>
+
+  <div class="letter-modal" id="letterModal" aria-hidden="true">
+    <button class="modal-close" id="closeLetter" aria-label="Закрыть">×</button>
+    <article class="letter-paper">
+      <span class="letter-small">МОЕЙ ЛЮБИМОЙ МАШЕ</span>
+      <h2>Маша, любимая ♡</h2>
+      <p>Я не знаю, как уместить все чувства в одном письме. Но я точно знаю, что рядом с тобой даже самые обычные моменты становятся особенными.</p>
+      <p>Спасибо за твою улыбку, за заботу, за поддержку и за то, что ты есть в моей жизни. Я хочу продолжать узнавать тебя, радовать тебя и создавать наши общие воспоминания.</p>
+      <p class="signature">Я очень тебя люблю. ♡</p>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
