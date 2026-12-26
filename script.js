@@ -1,0 +1,76 @@
+(() => {
+  const START = new Date(2026, 6, 29);
+  const NEXT_MILESTONE = new Date(2027, 0, 29);
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const dayMs = 86400000;
+  function updateCounters(){
+    const now = new Date();
+    const days = Math.max(0, Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate()) - START)/dayMs));
+    const months = Math.max(0,(now.getFullYear()-START.getFullYear())*12 + now.getMonth()-START.getMonth() - (now.getDate()<START.getDate()?1:0));
+    ['#heroDays','#daysTogether'].forEach(s=>{const el=$(s);if(el)el.textContent=days.toLocaleString('ru-RU')});
+    const m=$('#monthsTogether'); if(m)m.textContent=months;
+    const milestone=$('#milestoneDays'); if(milestone) milestone.textContent=Math.max(0,Math.ceil((new Date(NEXT_MILESTONE.getFullYear(),NEXT_MILESTONE.getMonth(),NEXT_MILESTONE.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/dayMs));
+  }
+  updateCounters(); setInterval(updateCounters,60000);
+
+  // Появление секций по мере прокрутки.
+  const revealObserver = new IntersectionObserver(entries => entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target)}
+  }),{threshold:.12});
+  $$('.reveal').forEach(el=>revealObserver.observe(el));
+
+  // Лепестки: лёгкая анимация без тяжёлых библиотек.
+  const canvas=$('#petals'), ctx=canvas.getContext('2d');
+  let w=0,h=0,petals=[];
+  function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=innerWidth;h=innerHeight;petals=Array.from({length:innerWidth<700?14:25},()=>({x:Math.random()*w,y:Math.random()*h,r:3+Math.random()*5,s:.35+Math.random()*.8,a:Math.random()*6.28,dr:(Math.random()-.5)*.012}))}
+  function draw(){ctx.clearRect(0,0,w,h);for(const p of petals){p.y+=p.s;p.x+=Math.sin(p.a)*.55;p.a+=p.dr;if(p.y>h+20){p.y=-20;p.x=Math.random()*w}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle='rgba(236,126,162,.48)';ctx.beginPath();ctx.ellipse(0,0,p.r*.65,p.r,0,0,Math.PI*2);ctx.fill();ctx.restore()}requestAnimationFrame(draw)}
+  resize();addEventListener('resize',resize);draw();
+
+  // Галерея.
+  const photos=$$('.gallery-photo'), lightbox=$('#lightbox'), lightImg=$('#lightboxImage'), lightCap=$('#lightboxCaption');
+  let photoIndex=0;
+  function showPhoto(i){photoIndex=(i+photos.length)%photos.length;const b=photos[photoIndex];lightImg.src=b.dataset.photo;lightCap.textContent=b.dataset.caption||'';lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false')}
+  function closePhoto(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');lightImg.src=''}
+  photos.forEach((b,i)=>b.addEventListener('click',()=>showPhoto(i)));
+  $('#lightboxClose').addEventListener('click',closePhoto);$('#photoPrev').addEventListener('click',()=>showPhoto(photoIndex-1));$('#photoNext').addEventListener('click',()=>showPhoto(photoIndex+1));
+  lightbox.addEventListener('click',e=>{if(e.target===lightbox)closePhoto()});
+
+  // Письмо.
+  const modal=$('#letterModal'), envelope=$('#openLetter');
+  function openLetter(){envelope.classList.add('open');modal.classList.add('open');modal.setAttribute('aria-hidden','false')}
+  function closeLetter(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
+  envelope.addEventListener('click',openLetter);$('#readLetter').addEventListener('click',openLetter);$('#closeLetter').addEventListener('click',closeLetter);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeLetter()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePhoto();closeLetter()}if(e.key==='ArrowRight'&&lightbox.classList.contains('open'))showPhoto(photoIndex+1);if(e.key==='ArrowLeft'&&lightbox.classList.contains('open'))showPhoto(photoIndex-1)});
+
+  // Счётчик объятий.
+  const hugKey='masha-hugs-v2';let hugs=Number(localStorage.getItem(hugKey)||0);const hugCount=$('#hugCount');
+  function renderHugs(){hugCount.textContent=hugs.toLocaleString('ru-RU')}
+  renderHugs();$('#hugButton').addEventListener('click',()=>{hugs++;localStorage.setItem(hugKey,hugs);renderHugs();$('#hugButton').textContent='Обнимашка отправлена ♡';setTimeout(()=>$('#hugButton').textContent='Обнять Машу ещё раз ♡',1300)});
+
+  // Терминал-сюрприз.
+  const out=$('#terminalOutput'), input=$('#terminalInput');
+  const commands={
+    help:'Доступные команды: help, cat why.txt, ./hug.sh, git log, surprise',
+    'cat why.txt':'Ты делаешь обычные дни особенными. Ты умеешь поддержать. Ты — моё любимое чудо. И я люблю тебя просто за то, что ты есть. ♡',
+    './hug.sh':'Обнимашка успешно отправлена Маше. Получатель: самая любимая девушка. Статус: бесконечно. ♡',
+    'git log':'29.07.2026 — всё началось\\nавгуст — первое свидание\\nсентябрь — новые воспоминания\\n29.10.2026 — три месяца вместе',
+    surprise:'Секрет найден: если бы мне пришлось выбирать снова, я бы снова выбрал тебя. ♡'
+  };
+  function runCommand(raw){const cmd=raw.trim().toLowerCase();out.textContent=commands[cmd]||'Команда не найдена. Попробуй help.';if(cmd==='surprise'){out.textContent=commands.surprise;out.animate([{opacity:.3,transform:'scale(.98)'},{opacity:1,transform:'scale(1)'}],{duration:500})}}
+  $('#terminalForm').addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())runCommand(input.value);input.value=''});
+  $$('.terminal-shortcuts button').forEach(b=>b.addEventListener('click',()=>runCommand(b.dataset.command)));
+
+  // Музыкальная кнопка: оригинальная тихая мелодия на Web Audio, без сторонних треков.
+  let audioCtx=null, master=null, playing=false, melodyTimer=null, note=0;
+  const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,493.88];
+  function playNote(){if(!audioCtx||!master)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[note++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.12);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.15);osc.connect(gain);gain.connect(master);osc.start();osc.stop(audioCtx.currentTime+1.2)}
+  async function toggleMusic(){const btn=$('#musicToggle');if(!playing){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();master=audioCtx.createGain();master.gain.value=.45;master.connect(audioCtx.destination);playing=true;playNote();melodyTimer=setInterval(playNote,850);btn.classList.add('playing');btn.setAttribute('aria-label','Выключить музыку');btn.title='Выключить музыку'}else{playing=false;clearInterval(melodyTimer);if(master)master.gain.setTargetAtTime(0,audioCtx.currentTime,.08);btn.classList.remove('playing');btn.setAttribute('aria-label','Включить музыку');btn.title='Включить музыку'}}
+  $('#musicToggle').addEventListener('click',toggleMusic);
+
+  // Активный пункт навигации.
+  const sections=$$('main section[id]');
+  const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){$$('.topbar nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});
+  sections.forEach(s=>navObserver.observe(s));
+})();
